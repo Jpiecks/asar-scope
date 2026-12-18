@@ -1,11 +1,11 @@
 {
-  "name": "wand-mirage",
+  "name": "asar-scope",
   "version": "0.1.0",
   "description": "Read-only Electron / ASAR auditor: inspect, unpack and report on what a packaged Electron app actually ships.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "wmirage": "dist/src/cli.js"
+    "asar-scope": "dist/src/cli.js"
   },
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
@@ -26,7 +26,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "test": "npm run build && node --test dist/test/archive.test.js dist/test/audit.test.js dist/test/misc.test.js",
     "dev": "tsc -p tsconfig.json --watch"
   },
   "keywords": [

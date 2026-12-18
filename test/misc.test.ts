@@ -90,7 +90,7 @@ test('render produces valid json and markdown', async () => {
     assert.ok(json.findings.length > 0)
 
     const md = render(report, 'markdown')
-    assert.ok(md.startsWith('# wand-mirage report'))
+    assert.ok(md.startsWith('# asar-scope report'))
     assert.ok(md.includes('`dynamic-code-eval`'))
   } finally {
     await archive.close()

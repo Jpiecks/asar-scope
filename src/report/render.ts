@@ -33,7 +33,7 @@ export function text(report: AuditReport): string {
   const pkg = report.package
 
   out.push('')
-  out.push(`${c(ANSI.bold, 'wand-mirage')} ${c(ANSI.dim, '// static ASAR audit')}`)
+  out.push(`${c(ANSI.bold, 'asar-scope')} ${c(ANSI.dim, '// static ASAR audit')}`)
   out.push(`${c(ANSI.dim, report.archivePath)}`)
   out.push('')
 
@@ -97,7 +97,7 @@ export function markdown(report: AuditReport): string {
   const lines: string[] = []
   const pkg = report.package
 
-  lines.push(`# wand-mirage report`, '')
+  lines.push(`# asar-scope report`, '')
   lines.push(`- archive: \`${report.archivePath}\``)
   if (pkg) {
     lines.push(`- app: **${pkg.name ?? '?'}**${pkg.version ? ` \`${pkg.version}\`` : ''}`)

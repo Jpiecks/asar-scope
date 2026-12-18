@@ -8,15 +8,15 @@ import { audit } from './audit/rules.js'
 import { locate } from './electron/locate.js'
 import { render, formatBytes, type Format } from './report/render.js'
 
-const USAGE = `wand-mirage — static auditor for packaged Electron apps
+const USAGE = `asar-scope — static auditor for packaged Electron apps
 
-  wmirage info    <app|app.asar>          identify the app and summarise the archive
-  wmirage list    <app|app.asar> [-l]     list entries (-l for long: size, flags)
-  wmirage cat     <app|app.asar> <path>   print one file from the archive
-  wmirage extract <app|app.asar> [-o dir] [--filter <substring>]
-  wmirage audit   <app|app.asar> [-f json|markdown] [--fail-on <level>]
-  wmirage diff    <old.asar> <new.asar>   summarise what changed between two builds
-  wmirage locate  <path>                  find an app.asar under a directory
+  asar-scope info    <app|app.asar>          identify the app and summarise the archive
+  asar-scope list    <app|app.asar> [-l]     list entries (-l for long: size, flags)
+  asar-scope cat     <app|app.asar> <path>   print one file from the archive
+  asar-scope extract <app|app.asar> [-o dir] [--filter <substring>]
+  asar-scope audit   <app|app.asar> [-f json|markdown] [--fail-on <level>]
+  asar-scope diff    <old.asar> <new.asar>   summarise what changed between two builds
+  asar-scope locate  <path>                  find an app.asar under a directory
 
 Every command is read-only. Nothing from the archive is executed and no
 network requests are made.`
@@ -147,7 +147,7 @@ async function main(): Promise<number> {
       }
 
       case 'extract': {
-        const outDir = readFlag(flags, 'out') ?? path.join(process.cwd(), '.wmirage', 'extracted')
+        const outDir = readFlag(flags, 'out') ?? path.join(process.cwd(), '.asar-scope', 'extracted')
         const needle = readFlag(flags, 'filter')
         const maxTotalRaw = readFlag(flags, 'max-total')
         const maxTotal = maxTotalRaw ? Number(maxTotalRaw) : undefined
@@ -213,13 +213,13 @@ main()
     process.exitCode = code
   })
   .catch((error: unknown) => {
-    // `wmirage list | head` is a normal thing to do; don't treat it as a crash.
+    // `asar-scope list | head` is a normal thing to do; don't treat it as a crash.
     if (isBrokenPipe(error)) {
       process.exit(0)
     }
     const message = error instanceof Error ? error.message : String(error)
-    console.error(`wand-mirage: ${message}`)
-    if (process.env.WMIRAGE_DEBUG === '1' && error instanceof Error && error.stack) {
+    console.error(`asar-scope: ${message}`)
+    if (process.env.ASAR_SCOPE_DEBUG === '1' && error instanceof Error && error.stack) {
       console.error(error.stack)
     }
     process.exitCode = 1

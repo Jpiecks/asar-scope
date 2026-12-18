@@ -39,11 +39,11 @@ jobs:
         run: |
           node --input-type=module -e "
           import { writeAsar } from './dist/test/fixture.js';
-          await writeAsar('.wmirage/fixture/resources/app.asar', [
+          await writeAsar('.asar-scope/fixture/resources/app.asar', [
             { path: 'package.json', content: JSON.stringify({ name: 'ci-fixture', version: '1.0.0', main: 'main.js' }) },
             { path: 'main.js', content: 'console.log(1)' }
           ]);
           console.log('fixture written');
           "
       - name: Audit must pass at high severity
-        run: node dist/src/cli.js audit .wmirage/fixture --fail-on high --app-only -f markdown
+        run: node dist/src/cli.js audit .asar-scope/fixture --fail-on high --app-only -f markdown

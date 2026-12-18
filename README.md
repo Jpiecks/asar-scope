@@ -1,4 +1,4 @@
-# wand-mirage
+# asar-scope
 
 **A read-only auditor for packaged Electron apps.**
 
@@ -12,9 +12,9 @@ It never modifies the archive, never executes code from it, and never touches th
 network.
 
 ```
-$ wmirage audit "C:\Program Files\SomeApp"
+$ asar-scope audit "C:\Program Files\SomeApp"
 
-wand-mirage // static ASAR audit
+asar-scope // static ASAR audit
   app       some-app @ 0.3.3
   entries   263 files, 0 symlinks, 0 unpacked
   size      2.1 MB payload, 66.8 KB index
@@ -32,7 +32,7 @@ wand-mirage // static ASAR audit
 read. Reviewing it by hand means writing a throwaway pickle parser every time, then
 grepping a 300 MB blob and hoping you spot the interesting line.
 
-wand-mirage is that work, done once, with bounds checks.
+asar-scope is that work, done once, with bounds checks.
 
 ## Install
 
@@ -42,11 +42,11 @@ npm run build
 node dist/src/cli.js --help
 ```
 
-Or link it globally to get the `wmirage` command:
+Or link it globally to get the `asar-scope` command:
 
 ```powershell
 npm link
-wmirage audit .
+asar-scope audit .
 ```
 
 Requires Node 20.11+.
@@ -55,13 +55,13 @@ Requires Node 20.11+.
 
 | Command | Does |
 | --- | --- |
-| `wmirage info <app\|app.asar>` | app identity, entry counts, payload size, finding tally |
-| `wmirage audit <app\|app.asar>` | full report. `-f json\|markdown`, `--fail-on <level>`, `--app-only` |
-| `wmirage list <app\|app.asar> [-l]` | entry list, `-l` adds size and flags |
-| `wmirage cat <app\|app.asar> <path>` | print one file from the archive |
-| `wmirage extract <app\|app.asar> [-o dir] [--filter <s>]` | materialise the tree on disk |
-| `wmirage diff <old.asar> <new.asar>` | added / removed / changed between two builds |
-| `wmirage locate <path>` | find `app.asar` under a directory |
+| `asar-scope info <app\|app.asar>` | app identity, entry counts, payload size, finding tally |
+| `asar-scope audit <app\|app.asar>` | full report. `-f json\|markdown`, `--fail-on <level>`, `--app-only` |
+| `asar-scope list <app\|app.asar> [-l]` | entry list, `-l` adds size and flags |
+| `asar-scope cat <app\|app.asar> <path>` | print one file from the archive |
+| `asar-scope extract <app\|app.asar> [-o dir] [--filter <s>]` | materialise the tree on disk |
+| `asar-scope diff <old.asar> <new.asar>` | added / removed / changed between two builds |
+| `asar-scope locate <path>` | find `app.asar` under a directory |
 
 `<app|app.asar>` accepts an `app.asar` file, the `resources/` directory, the app
 directory, or a parent directory that merely contains a packaged app.
@@ -73,7 +73,7 @@ directory, or a parent directory that merely contains a packaged app.
 That last one is the point of `--fail-on`: it makes the audit usable as a CI gate.
 
 ```powershell
-wmirage audit dist/win-unpacked --fail-on high --app-only
+asar-scope audit dist/win-unpacked --fail-on high --app-only
 ```
 
 - `--app-only` drops findings that come from `node_modules`. Your dependencies'
@@ -126,7 +126,7 @@ code with the reader.
 
 ## Scope
 
-Read-only by design. wand-mirage does not patch archives, does not modify the
+Read-only by design. asar-scope does not patch archives, does not modify the
 applications it inspects, and does not bypass licensing, pairing or update checks in
 any software. Use it on builds you own or have permission to examine.
 
