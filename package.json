@@ -1,0 +1,44 @@
+{
+  "name": "wand-mirage",
+  "version": "0.1.0",
+  "description": "Read-only Electron / ASAR auditor: inspect, unpack and report on what a packaged Electron app actually ships.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "wmirage": "dist/src/cli.js"
+  },
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "dev": "tsc -p tsconfig.json --watch"
+  },
+  "keywords": [
+    "electron",
+    "asar",
+    "reverse-engineering",
+    "security",
+    "audit",
+    "static-analysis"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
